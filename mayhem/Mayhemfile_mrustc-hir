@@ -1,0 +1,17 @@
+project: savantenvs/mrustc
+target: mrustc-hir
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mrustc-hir/testsuite
+
+cmds:
+  # .hir crate metadata (zlib stream -> src/hir/deserialise.cpp), loaded for `extern crate e;` of a
+  # fixed crate (read-only, from the image), then resolve/typeck/MIR against the loaded crate.
+  # mrustc reads `<extern path> + ".hir"`, and the extern path itself must exist: `--extern e=./`
+  # (the writable cwd) makes it read ./.hir, where the input is staged.
+  - cmd: /mayhem/bin/mrustc /mayhem/mayhem/mrustc-hir/use_e.rs --crate-type rlib --crate-name u --extern e=./ -Z stop-after=mir -o u.rlib  # mayhem-lint: ok-image-path
+    filepath: .hir
+    env:
+      MRUSTC_TARGET_VER: '1.54'
+    timeout: 10

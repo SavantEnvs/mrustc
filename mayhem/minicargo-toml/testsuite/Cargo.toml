@@ -1,0 +1,25 @@
+[package]
+name = "fuzzpkg"
+version = "0.1.0"
+edition = "2018"
+authors = ["x"]
+build = false
+
+[lib]
+name = "fuzzpkg"
+path = "lib.rs"
+
+[[bin]]
+name = "tool"
+path = "main.rs"
+
+[features]
+default = ["a"]
+a = []
+b = ["a"]
+
+[dependencies]
+
+[target.'cfg(all(unix, not(target_os = "windows")))'.dependencies]
+
+[dev-dependencies]

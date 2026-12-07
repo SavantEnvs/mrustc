@@ -1,0 +1,14 @@
+project: savantenvs/mrustc
+target: mrustc-rs
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mrustc-rs/testsuite
+
+cmds:
+  # Rust source through the whole front/middle end: lex, parse, macro expansion, resolve (use.cpp),
+  # HIR lowering, typeck, MIR lowering + optimisation. Stops before C codegen (which shells out to gcc).
+  - cmd: /mayhem/bin/mrustc @@ --crate-type rlib --crate-name fuzz -Z stop-after=mir -o fuzz.rlib
+    env:
+      MRUSTC_TARGET_VER: '1.54'
+    timeout: 10

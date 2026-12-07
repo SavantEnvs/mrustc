@@ -1,0 +1,14 @@
+project: savantenvs/mrustc
+target: minicargo-toml
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/minicargo-toml/testsuite
+
+cmds:
+  # Cargo.toml manifest: TOML lexer/parser (tools/common/toml.cpp), manifest.cpp (package, targets,
+  # features, cfg() expressions, dependency specs), dependency resolution. `-n` only prints the build
+  # plan, it never spawns mrustc. The input is staged as ./Cargo.toml in the writable cwd.
+  - cmd: /mayhem/bin/minicargo . -n -o out
+    filepath: Cargo.toml
+    timeout: 10

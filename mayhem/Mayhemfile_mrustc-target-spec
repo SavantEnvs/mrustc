@@ -1,0 +1,17 @@
+project: savantenvs/mrustc
+target: mrustc-target-spec
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mrustc-target-spec/testsuite
+
+cmds:
+  # Custom target specification TOML (`--target <file>`): src/trans/target.cpp load_spec_from_file
+  # over tools/common/toml.cpp. The crate is a fixed read-only file from the image; the run stops
+  # after parsing it. A bare name is looked up as a built-in target, so the staged file is passed as
+  # ./spec.toml.
+  - cmd: /mayhem/bin/mrustc /mayhem/mayhem/mrustc-target-spec/crate.rs --crate-type rlib --crate-name t --target ./spec.toml -Z stop-after=parse -o t.rlib  # mayhem-lint: ok-image-path
+    filepath: spec.toml
+    env:
+      MRUSTC_TARGET_VER: '1.54'
+    timeout: 10
